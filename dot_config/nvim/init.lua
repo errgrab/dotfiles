@@ -5,7 +5,7 @@ opt.shiftwidth = 4
 opt.number = true
 opt.relativenumber = true
 opt.colorcolumn = "80"
---opt.termguicolors = false
+--opt.termguicolors = true
 opt.clipboard = "unnamedplus"
 
 opt.list = true
@@ -20,23 +20,18 @@ opt.listchars = {
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
-vim.api.nvim_create_autocmd("ColorScheme", {
-  pattern = "*",
-  callback = function()
-    local hl_groups = { "Normal", "NormalFloat", "FloatBorder", "SignColumn", "LineNr" }
-    for _, group in ipairs(hl_groups) do
-      vim.api.nvim_set_hl(0, group, { bg = "none", ctermbg = "none" })
-    end
-  end,
-})
-
+-- Lazy
+-- require("config.lazy")
 vim.cmd.colorscheme("quiet")
 
--- Lazy
-require("config.lazy")
-
 -- Keybinds
-require("config.keybinds")
+vim.keymap.set("n", "<leader>w", "<C-w>", { desc = "Window commands" })
+vim.keymap.set("n", "<leader>t", "<cmd>term<CR>", { desc = "Open terminal" })
+vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
+
+vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, { desc = "Line diagnostics" })
+vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
 
 -- Old config:
 --vim.cmd [[source $HOME/.config/nvim/old.vim]]
