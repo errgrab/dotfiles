@@ -56,16 +56,18 @@ layout {
 		inactive-color "#444"
 	}
 }
-spawn-at-startup "bash" "-c" "wl-paste --watch cliphist store &"
-spawn-at-startup "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1"
 
+spawn-at-startup "bash" "-c" "wl-paste --watch cliphist store &"
+//spawn-at-startup "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1"
+//spawn-at-startup "waybar"
 config-notification { disable-failed; }
-spawn-at-startup "waybar"
-spawn-sh-at-startup "swaybg -i ~/.config/niri/wallpaper.jpg"
+spawn-at-startup "noctalia"
+//spawn-sh-at-startup "swaybg -i ~/.config/niri/wallpaper.jpg"
 hotkey-overlay { skip-at-startup; }
 
 prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
 animations {
 }
 
@@ -73,10 +75,12 @@ window-rule {
 	match app-id=r#"^org\.wezfurlong\.wezterm$"#
 	default-column-width {}
 }
+
 window-rule {
 	match app-id=r#"firefox$"# title="^Picture-in-Picture$"
 	open-floating true
 }
+
 /-window-rule {
 	match app-id=r#"^org\.keepassxc\.KeePassXC$"#
 	match app-id=r#"^org\.gnome\.World\.Secrets$"#
