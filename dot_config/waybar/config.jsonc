@@ -28,7 +28,7 @@
 	},
     "cpu": {
       "interval": 2,
-      "format": "cpu: {load}%"
+      "format": "cpu: {usage}%"
     },
     "memory": {
       "interval": 2,
@@ -44,19 +44,19 @@
     "backlight": {
       "interval": 2,
       "device": "amdgpu_bl0",
-      "format": "light: {percent}%",
+      "format": "bri: {percent}%",
       "on-scroll-up": "brightnessctl set +1%",
       "on-scroll-down": "brightnessctl set 1%-",
       "smooth-scrolling-threshold": 1
     },
     "network": {
       "interval": 2,
-      "format-wifi": "wifi: {signalStrength}%",
-      "format-ethernet": "eth: {ifname}",
-      "format-linked": "no-ip: ({ifname})",
-      "format-disconnected": "[disconnected]",
+      "format-wifi": "W: {signalStrength}%",
+      "format-ethernet": "E: {ifname}",
+      "format-linked": "W (noip): ({ifname})",
+      "format-disconnected": "W: [disconnected]",
       "tooltip-format": "{ifname} {ipaddr}/{cidr} via {gwaddr}",
-      "format-alt": "↓{bandwidthDownBytes} ↑{bandwidthUpBytes}"
+      "format-alt": "W: ↓{bandwidthDownBytes} ↑{bandwidthUpBytes}"
     },
     "clock": {
       "format": "time: {:%H:%M}",
