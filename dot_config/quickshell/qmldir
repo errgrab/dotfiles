@@ -1,1 +1,8 @@
 singleton Theme 1.0 Theme.qml
+Bar 1.0 Bar.qml
+Icon 1.0 Icon.qml
+IconButton 1.0 IconButton.qml
+Launcher 1.0 Launcher.qml
+Niri 1.0 Niri.qml
+Status 1.0 Status.qml
+Wallpaper 1.0 Wallpaper.qml
