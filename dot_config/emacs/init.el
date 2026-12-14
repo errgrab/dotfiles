@@ -176,7 +176,9 @@
   (markdown-header-scaling-values '(2.0 1.75 1.5 1.25 1.1 1.0))
   (markdown-asymmetric-header t)
   (markdown-list-indent-width 2)
-  (markdown-indent-on-enter 'indent-and-new-item))
+  (markdown-indent-on-enter 'indent-and-new-item)
+  :config
+  (markdown-update-header-faces t))
 
 (defvar my/current-line '(0 . 0)
   "(start . end) of current line in current buffer")
@@ -208,3 +210,60 @@
   (add-hook 'post-command-hook #'my/refontify-on-linemove nil t))
 
 (add-hook 'markdown-mode-hook #'my/markdown-unhighlight)
+
+(use-package web-mode
+  :mode (("\\.html?\\'"    . web-mode)
+         ("\\.css\\'"      . web-mode)
+         ("\\.scss\\'"     . web-mode)
+         ("\\.js\\'"       . web-mode)
+         ("\\.jsx\\'"      . web-mode)
+         ("\\.ts\\'"       . web-mode)
+         ("\\.tsx\\'"      . web-mode)
+         ("\\.json\\'"     . web-mode)
+         ("\\.vue\\'"      . web-mode)
+         ("\\.svelte\\'"   . web-mode)
+         ("\\.php\\'"      . web-mode)
+         ("\\.xml\\'"      . web-mode)
+         ("\\.svg\\'"      . web-mode)
+         ("\\.liquid\\'"   . web-mode)
+         ("\\.njk\\'"      . web-mode)
+         ("\\.tmpl\\'"     . web-mode)
+         ("\\.tpl\\'"      . web-mode))
+
+  :custom
+  ;; Indentation
+  (web-mode-markup-indent-offset 4)
+  (web-mode-css-indent-offset 4)
+  (web-mode-code-indent-offset 4)
+  (web-mode-script-padding 0)
+  (web-mode-style-padding 0)
+  (web-mode-block-padding 0)
+
+  ;; Editing
+  (web-mode-enable-auto-pairing t)
+  (web-mode-enable-auto-closing t)
+  (web-mode-enable-auto-quoting t)
+  (web-mode-enable-current-element-highlight t)
+  (web-mode-enable-current-column-highlight nil)
+
+  ;; Keep the buffer visually clean
+  (web-mode-enable-comment-interpolation nil)
+  (web-mode-enable-sql-detection t)
+  (web-mode-enable-engine-detection t)
+
+  ;; Don't add extra indentation when inserting tags
+  (web-mode-enable-auto-indentation nil)
+
+  :hook
+  (web-mode . (lambda ()
+                (setq-local indent-tabs-mode t)
+                (setq-local tab-width 4)
+                (setq-local comment-auto-fill-only-comments t)
+                (display-line-numbers-mode 1)))
+
+  :config
+  ;; Use 4 spaces consistently
+  (setq web-mode-indent-style 4)
+
+  ;; Don't let web-mode override your global font-lock preferences
+  (setq web-mode-enable-heredoc-fontification t))
